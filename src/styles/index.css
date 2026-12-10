@@ -1,0 +1,524 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-obsidian: #070606;
+  --bg-warm-void: #120b09;
+  --text-ivory: #f4ece3;
+  --text-muted: rgba(244, 236, 227, 0.64);
+  --warm-amber: rgba(235, 148, 92, 0.2);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Full-viewport dark exhibition stage */
+.exhibition-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 45%,
+    #160e0b 0%,
+    #0b0807 48%,
+    #050404 100%
+  );
+}
+
+/* Soft ambient glow behind the photograph */
+.ambient-stage-glow {
+  position: absolute;
+  width: min(72vw, 720px);
+  height: min(86dvh, 920px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 52% 44%,
+    rgba(214, 118, 68, 0.22) 0%,
+    rgba(138, 64, 42, 0.12) 44%,
+    transparent 74%
+  );
+  filter: blur(54px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3D perspective container for subtle cursor tilt */
+.portrait-perspective {
+  position: relative;
+  z-index: 2;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: clamp(10px, 2.2vh, 24px);
+}
+
+/* Locked exactly to the photograph's 552:960 aspect ratio while filling viewport */
+.portrait-stage {
+  position: relative;
+  aspect-ratio: 552 / 960;
+  height: min(94dvh, calc(94vw * 960 / 552));
+  width: auto;
+  max-width: 94vw;
+  max-height: 94dvh;
+  border-radius: 6px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.85),
+    0 0 120px rgba(178, 86, 48, 0.14),
+    0 0 0 1px rgba(255, 224, 198, 0.06);
+}
+
+/* Original portrait image preserved untouched */
+.portrait-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Delicate perimeter vignette blending edges softly into the dark exhibition space */
+.portrait-edge-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 92% 94% at 50% 48%,
+    transparent 68%,
+    rgba(6, 4, 4, 0.34) 100%
+  );
+}
+
+/* SVG hotspot layer aligned 1:1 with the portrait */
+.curl-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  touch-action: manipulation;
+}
+
+.curl-hotspot-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.curl-hotspot-group:focus-visible .curl-hit-path {
+  stroke: rgba(255, 218, 178, 0.65);
+  stroke-width: 2;
+}
+
+.curl-hit-path {
+  cursor: pointer;
+}
+
+/* Cinematic memory reveal overlay */
+.memory-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 4vw, 48px);
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(16, 10, 8, 0.42) 0%,
+    rgba(5, 4, 4, 0.78) 100%
+  );
+  cursor: pointer;
+}
+
+.memory-ambient-aura {
+  position: absolute;
+  width: min(76vw, 680px);
+  height: min(76vw, 680px);
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+/* Floating composed memory frame */
+.memory-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: min(90vw, 600px);
+  cursor: default;
+  will-change: transform, opacity, filter, border-radius;
+}
+
+.memory-image-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #120d0b;
+  box-shadow:
+    0 36px 100px rgba(0, 0, 0, 0.88),
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 232, 208, 0.14);
+}
+
+.memory-image-frame--portrait {
+  height: min(68dvh, 580px);
+  max-width: min(88vw, 460px);
+  width: auto;
+}
+
+.memory-image-frame--landscape {
+  width: min(88vw, 560px);
+  max-height: 68dvh;
+  height: auto;
+}
+
+.memory-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.memory-image-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(28, 20, 17, 0.9) 25%,
+    rgba(52, 34, 26, 0.9) 50%,
+    rgba(28, 20, 17, 0.9) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Refined minimal close button */
+.memory-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 234, 214, 0.24);
+  background: rgba(12, 9, 8, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(250, 240, 230, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.memory-close-btn:hover {
+  background: rgba(28, 19, 16, 0.78);
+  border-color: rgba(255, 234, 214, 0.45);
+}
+
+/* Editorial gallery caption beneath the revealed photograph */
+.memory-meta {
+  margin-top: 18px;
+  text-align: center;
+  max-width: 360px;
+  padding: 0 8px;
+}
+
+.memory-index {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(244, 208, 178, 0.62);
+  margin-bottom: 6px;
+}
+
+.memory-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  color: var(--text-ivory);
+  margin-bottom: 6px;
+}
+
+.memory-caption {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Mobile & narrow portrait adjustments */
+@media (max-width: 640px) {
+  .portrait-perspective {
+    padding: 8px;
+  }
+
+  .portrait-stage {
+    height: min(92dvh, calc(96vw * 960 / 552));
+    max-width: 96vw;
+    border-radius: 4px;
+  }
+
+  .memory-card {
+    max-width: min(92vw, 390px);
+  }
+
+  .memory-image-frame--portrait {
+    height: min(62dvh, 480px);
+    max-width: min(88vw, 360px);
+  }
+
+  .memory-image-frame--landscape {
+    width: min(92vw, 390px);
+    max-height: 54dvh;
+  }
+
+  .memory-close-btn {
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-stage,
+  .memory-card,
+  .ambient-stage-glow,
+  .birthday-intro {
+    transition: none !important;
+  }
+}
+
+/* ============================================================================
+   BIRTHDAY OPENING WISH OVERLAY
+   ============================================================================ */
+.birthday-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(24, 13, 10, 0.56) 0%,
+    rgba(6, 5, 5, 0.88) 100%
+  );
+  overflow: hidden;
+}
+
+.birthday-scroll-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: clamp(28px, 5vh, 52px) clamp(20px, 5vw, 40px);
+  scrollbar-width: none;
+}
+
+.birthday-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.birthday-aura {
+  position: absolute;
+  width: min(78vw, 640px);
+  height: min(78vw, 640px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 162, 104, 0.22) 0%,
+    rgba(170, 82, 48, 0.1) 46%,
+    transparent 74%
+  );
+  filter: blur(56px);
+  pointer-events: none;
+}
+
+.birthday-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.birthday-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 186, 0.95) 0%,
+    rgba(240, 156, 98, 0.45) 60%,
+    transparent 100%
+  );
+  filter: blur(1.5px);
+}
+
+.birthday-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 620px;
+  width: 100%;
+  margin: auto 0;
+}
+
+.birthday-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: rgba(246, 206, 170, 0.78);
+  margin-bottom: 10px;
+}
+
+.birthday-headline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(42px, 7.2vw, 76px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--text-ivory);
+  text-shadow: 0 12px 48px rgba(0, 0, 0, 0.65);
+}
+
+.birthday-word-clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.08em 0.14em;
+}
+
+.birthday-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.birthday-word--accent {
+  font-style: italic;
+  background: linear-gradient(
+    120deg,
+    #fff4e8 15%,
+    #f6cfa7 50%,
+    #e8a876 85%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.birthday-hairline {
+  width: clamp(90px, 22vw, 170px);
+  height: 1px;
+  margin: 14px 0 18px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(246, 200, 158, 0.85) 50%,
+    transparent 100%
+  );
+  transform-origin: center;
+}
+
+.birthday-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  max-width: 580px;
+}
+
+.birthday-paragraph {
+  font-size: clamp(13.5px, 1.5vw, 15px);
+  font-weight: 300;
+  line-height: 1.64;
+  color: rgba(244, 234, 224, 0.88);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  text-wrap: balance;
+}
+
+.birthday-paragraph--lead {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(18px, 2.3vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #f8dec2;
+}
+
+.birthday-enter-btn {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 206, 170, 0.34);
+  background: rgba(24, 15, 12, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f7e7d6;
+  cursor: pointer;
+  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.birthday-enter-btn:hover {
+  background: rgba(42, 24, 18, 0.78);
+  border-color: rgba(246, 206, 170, 0.62);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(235, 148, 92, 0.16);
+}

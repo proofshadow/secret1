@@ -18,7 +18,7 @@
  */
 
 export const PORTRAIT_CONFIG = {
-  src: '/images/portrait.jpg',
+  src: './images/portrait.jpg',
   width: 552,
   height: 960,
   alt: 'Warm portrait photograph with curly hair holding hidden memories',
@@ -31,7 +31,7 @@ export const CURL_MEMORIES = [
     memoryLabel: 'Memory 01',
     title: 'Made My Day',
     caption: 'Quiet laughter, warm company, and soft white fur.',
-    image: '/images/memories/memory-01.jpg',
+    image: './images/memories/memory-01.jpg',
     origin: { x: 294, y: 120 },
     svgPath:
       'M 224 148 C 214 106, 254 74, 304 76 C 344 78, 368 102, 358 134 C 348 162, 314 166, 282 162 C 254 158, 232 172, 224 148 Z',
@@ -44,7 +44,7 @@ export const CURL_MEMORIES = [
     memoryLabel: 'Memory 02',
     title: 'Three-Finger Salute',
     caption: 'Playful poses caught between seconds.',
-    image: '/images/memories/memory-02.jpg',
+    image: './images/memories/memory-02.jpg',
     origin: { x: 174, y: 184 },
     svgPath:
       'M 120 206 C 108 158, 144 114, 194 122 C 228 128, 240 166, 226 202 C 212 238, 172 252, 142 238 C 126 230, 124 218, 120 206 Z',
@@ -57,7 +57,7 @@ export const CURL_MEMORIES = [
     memoryLabel: 'Memory 03',
     title: 'Motion & Laughter',
     caption: 'Blurred peace signs and an unguarded smile.',
-    image: '/images/memories/memory-03.jpg',
+    image: './images/memories/memory-03.jpg',
     origin: { x: 244, y: 292 },
     svgPath:
       'M 218 232 C 248 214, 282 232, 284 268 C 286 304, 270 342, 242 356 C 216 368, 198 340, 204 306 C 210 276, 198 244, 218 232 Z',
@@ -70,7 +70,7 @@ export const CURL_MEMORIES = [
     memoryLabel: 'Memory 04',
     title: 'Plaid & Smiles',
     caption: 'Heads tilted close in a quiet doorway frame.',
-    image: '/images/memories/memory-04.jpg',
+    image: './images/memories/memory-04.jpg',
     origin: { x: 136, y: 404 },
     // Sweeping mid-left outer & cascade curl cluster (strictly left of cheek/jaw)
     svgPath:
@@ -84,7 +84,7 @@ export const CURL_MEMORIES = [
     memoryLabel: 'Memory 05',
     title: 'Park Afternoon',
     caption: 'Green grass, iced coffee, and a wide-open laugh.',
-    image: '/images/memories/memory-05.jpg',
+    image: './images/memories/memory-05.jpg',
     origin: { x: 214, y: 598 },
     // Lower ringlets cascading down toward the shoulder
     svgPath:
@@ -98,7 +98,7 @@ export const CURL_MEMORIES = [
     memoryLabel: 'Memory 06',
     title: 'Late Fries & Laughs',
     caption: 'Warm neon overhead and smiles across the table.',
-    image: '/images/memories/memory-06.jpg',
+    image: './images/memories/memory-06.jpg',
     origin: { x: 466, y: 158 },
     // Right crown curl above left eyebrow/temple (strictly above y=220)
     svgPath:
